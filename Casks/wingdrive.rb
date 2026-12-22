@@ -10,8 +10,6 @@ cask "wingdrive" do
   desc "File manager for browsing, indexing and syncing folders across devices"
   homepage "https://wingdrive.org/"
 
-  depends_on macos: ">= :catalina"
-
   app "WingDrive.app"
 
   caveats do
