@@ -1,0 +1,32 @@
+name: Verify stable release
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "27 4 * * *"
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - run: python3 update.py
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - run: |
+          ruby -c Casks/wingdrive.rb
+          git diff --quiet && exit 0
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git commit -m "Update WingDrive stable cask" -- Casks/wingdrive.rb
+          git push
+  install:
+    needs: update
+    runs-on: macos-latest
+    permissions:
+      contents: read
+    steps:
+      - run: |
+          brew install --cask bernardopg/wingdrive/wingdrive
+          test -x /Applications/WingDrive.app/Contents/MacOS/WingDrive
+          brew uninstall --cask wingdrive
