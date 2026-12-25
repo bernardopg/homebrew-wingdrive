@@ -1,9 +1,9 @@
 cask "wingdrive" do
   arch arm: "aarch64", intel: "x86_64"
 
-  version "3.17.0"
-  sha256 arm:   "ae9bb19afe3da8c878bc4ca707e8e8b08988098875cb232eb33f06dddfb27da8",
-         intel: "e00f6684e5280411783a495adae1737a694ac8d778f97178c35a70c9d51aa405"
+  version "3.18.0"
+  sha256 arm:   "4dedc076f064eb6a553f3d50dc14842b946edcf37b648c7755b1dbd900b9fe4d",
+         intel: "373f73b16302a97cc3ce14c9d93e271fceb20cd4a63e3d10e561fd841b0e3261"
 
   url "https://github.com/bernardopg/wingdrive/releases/download/v#{version}/WingDrive-#{version}-#{arch}.dmg"
   name "WingDrive"
